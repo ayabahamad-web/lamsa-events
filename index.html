@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lamsa Event – Location de matériel traiteur et déco</title>
+<meta name="claude:search" content="Prototype de site de réservation pour Lamsa Event, un service marocain de location de matériel de traiteur, tables, chaises et décoration. On compose son événement avec un curseur d’invités, on choisit un pack, la date et la ville, puis on réserve avec acompte. Style chaleureux vert et safran. Comparable à un site de location de matériel événementiel.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Figtree:wght@400;500;600&display=swap">
+<style>
+:root{
+  --bg:#f5f7f4;--surface:#ffffff;--ink:#14201f;--muted:#5a6b69;--line:#d9e2de;
+  --green:#0f4c4a;--green-ink:#ffffff;--gold:#e0a526;--gold-soft:#fbefd0;--err:#b3261e;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0e1716;--surface:#16231f;--ink:#eaf1ee;--muted:#9bb0aa;--line:#2a3b36;
+  --green:#2f8f87;--green-ink:#06100f;--gold:#e8b445;--gold-soft:#3a2f12;--err:#ff8a80;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1716;--surface:#16231f;--ink:#eaf1ee;--muted:#9bb0aa;--line:#2a3b36;--green:#2f8f87;--green-ink:#06100f;--gold:#e8b445;--gold-soft:#3a2f12;--err:#ff8a80;color-scheme:dark}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Figtree",system-ui,sans-serif}
+h1,h2,h3{font-family:"Bricolage Grotesque","Figtree",system-ui,sans-serif;line-height:1.1;margin:0}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header.top{display:flex;align-items:center;justify-content:space-between;padding:16px 0;gap:12px}
+.logo{font:800 22px "Bricolage Grotesque",system-ui,sans-serif;color:var(--green)}
+.logo i{font-style:normal;color:var(--gold)}
+nav a{color:var(--ink);text-decoration:none;margin-left:18px;font-weight:500}
+nav a:hover{color:var(--green)}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:32px;align-items:center;padding:24px 0 48px}
+.hero h1{font-size:clamp(34px,6vw,58px);font-weight:800;letter-spacing:-.02em}
+.hero p.lead{font-size:18px;color:var(--muted);max-width:46ch;margin:16px 0 0}
+.composer{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:24px}
+.composer h2{font-size:22px}
+.big{font:800 54px "Bricolage Grotesque",system-ui,sans-serif;color:var(--green);margin:8px 0 0}
+.big small{font-size:18px;font-weight:500;color:var(--muted)}
+input[type=range]{width:100%;accent-color:var(--green);margin:12px 0 4px;height:32px}
+.hint{color:var(--muted);font-size:14px}
+.est{margin:12px 0 16px;padding:12px 14px;background:var(--gold-soft);border-radius:12px;font-size:15px}
+button,.btn{font:600 16px "Figtree",system-ui,sans-serif;cursor:pointer;border:0;border-radius:12px;padding:12px 18px;background:var(--green);color:var(--green-ink)}
+button.ghost{background:transparent;color:var(--green);border:1.5px solid var(--green)}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+section{padding:40px 0}
+section>.wrap>h2,.h2{font-size:clamp(26px,4vw,36px);font-weight:700;margin-bottom:6px}
+.sub{color:var(--muted);margin:0 0 24px}
+.packs{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.pack{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:10px}
+.pack.feat{border:2px solid var(--gold)}
+.pack h3{font-size:22px}
+.pack ul{margin:0;padding-left:18px;color:var(--muted);font-size:15px;flex:1}
+.price{font:700 26px "Bricolage Grotesque",system-ui,sans-serif}
+.price s{font:400 15px "Figtree",sans-serif;color:var(--muted);margin-left:6px}
+.cat{font:700 18px "Bricolage Grotesque",system-ui,sans-serif;margin:24px 0 8px;color:var(--green)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.row .n{font-weight:600}.row .u{color:var(--muted);font-size:14px}
+.step{display:flex;align-items:center;gap:8px}
+.step button{width:40px;height:40px;padding:0;font-size:20px;background:var(--surface);color:var(--green);border:1.5px solid var(--line)}
+.step output{min-width:34px;text-align:center;font-weight:700}
+.book{display:grid;grid-template-columns:1.2fr .8fr;gap:24px;align-items:start}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px}
+label{display:block;font-weight:600;margin:14px 0 6px}
+input[type=text],input[type=tel],input[type=date],select{width:100%;font:16px "Figtree",sans-serif;padding:12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+.opt{display:flex;gap:10px;align-items:flex-start;padding:12px;border:1.5px solid var(--line);border-radius:10px;margin-top:8px;cursor:pointer}
+.opt input{margin-top:4px;accent-color:var(--green)}
+.sum{position:sticky;top:12px}
+.sum .l{display:flex;justify-content:space-between;padding:6px 0;font-size:15px}
+.sum .t{border-top:2px solid var(--ink);margin-top:8px;padding-top:10px;font:700 22px "Bricolage Grotesque",sans-serif;display:flex;justify-content:space-between}
+.sum .a{background:var(--gold-soft);border-radius:10px;padding:10px 12px;margin-top:12px;font-size:15px;display:flex;justify-content:space-between}
+.err{color:var(--err);font-size:14px;margin-top:10px;min-height:20px}
+.ok{background:var(--surface);border:2px solid var(--green);border-radius:16px;padding:22px;margin-top:20px}
+.ok h3{color:var(--green);font-size:24px;margin-bottom:8px}
+[hidden]{display:none!important}
+footer{padding:28px 0 40px;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
+@media (max-width:820px){.hero,.book{grid-template-columns:1fr}.packs{grid-template-columns:1fr}.sum{position:static}nav a:not(.keep){display:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="logo">Lamsa<i>.</i>Event</div>
+    <nav><a href="#packs">Packs</a><a href="#materiel">Matériel</a><a class="keep" href="#reserver">Réserver</a></nav>
+  </header>
+
+  <div class="hero">
+    <div>
+      <h1>Votre événement, sans rien acheter.</h1>
+      <p class="lead">Louez le matériel de traiteur, les tables, les chaises et la décoration. Nous livrons, vous profitez, nous reprenons.</p>
+    </div>
+    <div class="composer">
+      <h2>Combien d’invités ?</h2>
+      <div class="big"><span id="g">80</span> <small>invités</small></div>
+      <input id="guests" type="range" min="10" max="300" step="5" value="80" aria-label="Nombre d’invités">
+      <div class="est" id="est"></div>
+      <button id="fill">Préremplir ma commande</button>
+    </div>
+  </div>
+</div>
+
+<section id="packs"><div class="wrap">
+  <h2>Les packs prêts à réserver</h2>
+  <p class="sub">Une remise de 10 % par rapport à la location à l’unité.</p>
+  <div class="packs" id="packList"></div>
+</div></section>
+
+<section id="materiel"><div class="wrap">
+  <h2>Le matériel à l’unité</h2>
+  <p class="sub">Prix par jour de location. Ajustez les quantités, le total se met à jour.</p>
+  <div id="catalog"></div>
+</div></section>
+
+<section id="reserver"><div class="wrap">
+  <h2>Réserver ma date</h2>
+  <p class="sub">Un acompte de 30 % confirme la date. Le solde se règle à la livraison.</p>
+  <div class="book">
+    <div class="card">
+      <label for="nom">Nom complet</label>
+      <input id="nom" type="text" autocomplete="name">
+      <label for="tel">Téléphone (WhatsApp)</label>
+      <input id="tel" type="tel" autocomplete="tel" placeholder="06 12 34 56 78">
+      <label for="date">Date de l’événement</label>
+      <input id="date" type="date">
+      <label for="ville">Ville de livraison</label>
+      <select id="ville"></select>
+      <label>Paiement de l’acompte</label>
+      <label class="opt"><input type="radio" name="pay" value="Virement bancaire" checked><span><b>Virement bancaire</b><br><span class="hint">Aucune carte nécessaire.</span></span></label>
+      <label class="opt"><input type="radio" name="pay" value="Carte bancaire (CMI)"><span><b>Carte bancaire (CMI)</b><br><span class="hint">Paiement en ligne sécurisé.</span></span></label>
+      <label class="opt"><input type="radio" name="pay" value="Espèces en agence"><span><b>Espèces en agence</b><br><span class="hint">Pour ceux qui préfèrent le contact humain.</span></span></label>
+      <div class="err" id="err" role="alert"></div>
+      <button id="send">Confirmer ma réservation</button>
+    </div>
+    <aside class="card sum" aria-live="polite">
+      <h3 style="font-size:20px;margin-bottom:8px">Ma commande</h3>
+      <div id="lines" class="hint">Votre panier est vide. Choisissez un pack ou ajoutez du matériel.</div>
+      <div id="tot" hidden></div>
+    </aside>
+  </div>
+  <div class="ok" id="ok" hidden></div>
+</div></section>
+
+<footer><div class="wrap">Prototype réalisé pour le projet Entrepreneuriat et conduite de projet. Les prix affichés sont indicatifs et à remplacer par les tarifs réels de Lamsa Event.</div></footer>
+
+<script>
+const ITEMS=[
+ {id:"chaise",n:"Chaise Chiavari",c:"Salle",u:"par chaise",p:12},
+ {id:"tronde",n:"Table ronde (10 personnes)",c:"Salle",u:"par table",p:90},
+ {id:"trect",n:"Table rectangulaire (8 personnes)",c:"Salle",u:"par table",p:70},
+ {id:"nappe",n:"Nappe et housse de table",c:"Salle",u:"par table",p:25},
+ {id:"vaisselle",n:"Set de vaisselle",c:"Cuisine et service",u:"par personne",p:6},
+ {id:"verre",n:"Verres",c:"Cuisine et service",u:"par personne",p:3},
+ {id:"marmite",n:"Marmite inox 60 L",c:"Cuisine et service",u:"par marmite",p:150},
+ {id:"bain",n:"Bain-marie avec réchaud",c:"Cuisine et service",u:"par unité",p:80},
+ {id:"centre",n:"Centre de table",c:"Décoration",u:"par table",p:40},
+ {id:"arche",n:"Arche florale",c:"Décoration",u:"par arche",p:600}
+];
+const PACKS=[
+ {n:"Anniversaire",g:30,q:{chaise:30,tronde:3,nappe:3,vaisselle:30,verre:30,centre:3}},
+ {n:"Séminaire",g:50,q:{chaise:50,trect:7,nappe:7,verre:50,bain:2}},
+ {n:"Mariage",g:150,feat:1,q:{chaise:150,tronde:15,nappe:15,vaisselle:150,verre:150,centre:15,arche:1,marmite:3,bain:3}}
+];
+const VILLES={"Kénitra":150,"Rabat – Salé":250,"Casablanca":450,"Tanger":500};
+const $=s=>document.querySelector(s);
+const fmt=n=>Math.round(n).toLocaleString("fr-FR")+" DH";
+const price=id=>ITEMS.find(i=>i.id===id).p;
+const sumQ=q=>Object.entries(q).reduce((s,[k,v])=>s+v*price(k),0);
+let qty={};
+
+function estimate(g){const t=Math.ceil(g/10);return {chaise:g,tronde:t,nappe:t,vaisselle:g,verre:g,centre:t}}
+function updEst(){const g=+$("#guests").value;$("#g").textContent=g;const e=estimate(g);
+  $("#est").innerHTML="<b>"+g+" chaises, "+e.tronde+" tables rondes</b> avec nappes, vaisselle, verres et centres de table : environ <b>"+fmt(sumQ(e))+"</b> par jour."}
+$("#guests").addEventListener("input",updEst);
+$("#fill").addEventListener("click",()=>{qty=estimate(+$("#guests").value);draw();$("#reserver").scrollIntoView()});
+
+$("#packList").innerHTML=PACKS.map((p,i)=>{const full=sumQ(p.q);
+ const li=Object.entries(p.q).map(([k,v])=>"<li>"+v+" × "+ITEMS.find(x=>x.id===k).n.toLowerCase()+"</li>").join("");
+ return '<div class="pack'+(p.feat?" feat":"")+'"><h3>'+p.n+'</h3><div class="hint">Jusqu’à '+p.g+' invités</div><ul>'+li+'</ul><div class="price">'+fmt(full*.9)+'<s>'+fmt(full)+'</s></div><button data-pack="'+i+'">Choisir ce pack</button></div>'}).join("");
+$("#packList").addEventListener("click",e=>{const b=e.target.closest("[data-pack]");if(!b)return;qty={...PACKS[b.dataset.pack].q};pack=PACKS[b.dataset.pack].n;draw();$("#reserver").scrollIntoView()});
+let pack=null;
+
+let html="",cat="";
+ITEMS.forEach(i=>{if(i.c!==cat){cat=i.c;html+='<div class="cat">'+cat+"</div>"}
+ html+='<div class="row"><div><div class="n">'+i.n+'</div><div class="u">'+fmt(i.p)+" "+i.u+'</div></div><div class="step"><button aria-label="Retirer" data-d="-1" data-id="'+i.id+'">−</button><output id="q-'+i.id+'">0</output><button aria-label="Ajouter" data-d="1" data-id="'+i.id+'">+</button></div></div>'});
+$("#catalog").innerHTML=html;
+$("#catalog").addEventListener("click",e=>{const b=e.target.closest("[data-id]");if(!b)return;const id=b.dataset.id;qty[id]=Math.max(0,(qty[id]||0)+ +b.dataset.d);if(!qty[id])delete qty[id];pack=null;draw()});
+
+$("#ville").innerHTML=Object.entries(VILLES).map(([v,f])=>'<option value="'+v+'">'+v+" (livraison "+fmt(f)+")</option>").join("");
+$("#ville").addEventListener("change",draw);
+const today=new Date();today.setDate(today.getDate()+3);$("#date").min=today.toISOString().slice(0,10);
+
+function calc(){const loc=pack?sumQ(qty)*.9:sumQ(qty);const liv=VILLES[$("#ville").value];const caut=sumQ(qty)*.2;
+ return {loc,liv,caut,tot:loc+liv,acompte:(loc+liv)*.3}}
+function draw(){
+ ITEMS.forEach(i=>$("#q-"+i.id).textContent=qty[i.id]||0);
+ const n=Object.keys(qty).length;
+ if(!n){$("#lines").hidden=false;$("#tot").hidden=true;return}
+ const c=calc();$("#lines").hidden=true;$("#tot").hidden=false;
+ $("#tot").innerHTML=Object.entries(qty).map(([k,v])=>'<div class="l"><span>'+v+" × "+ITEMS.find(x=>x.id===k).n+"</span><span>"+fmt(v*price(k))+"</span></div>").join("")
+ +(pack?'<div class="l"><span>Remise pack '+pack+' (10 %)</span><span>− '+fmt(sumQ(qty)*.1)+"</span></div>":"")
+ +'<div class="l"><span>Livraison et reprise</span><span>'+fmt(c.liv)+'</span></div>'
+ +'<div class="t"><span>Total</span><span>'+fmt(c.tot)+'</span></div>'
+ +'<div class="a"><span>Acompte (30 %)</span><b>'+fmt(c.acompte)+'</b></div>'
+ +'<div class="hint" style="margin-top:10px">Caution remboursable de '+fmt(c.caut)+' à la livraison, rendue après contrôle du matériel.</div>'}
+
+$("#send").addEventListener("click",()=>{
+ const err=$("#err");err.textContent="";
+ if(!Object.keys(qty).length){err.textContent="Ajoutez au moins un article ou choisissez un pack.";return}
+ if(!$("#nom").value.trim()){err.textContent="Indiquez votre nom complet.";return}
+ if(!/^(\+212|0)\s?[5-7](\s?\d){8}$/.test($("#tel").value.trim())){err.textContent="Entrez un numéro marocain valide, par exemple 06 12 34 56 78.";return}
+ if(!$("#date").value){err.textContent="Choisissez la date de votre événement.";return}
+ const c=calc(),ref="LE-"+Math.floor(1000+Math.random()*9000),pay=document.querySelector("input[name=pay]:checked").value;
+ const ok=$("#ok");ok.hidden=false;
+ ok.innerHTML="<h3>Réservation enregistrée</h3><p>Merci "+$("#nom").value.trim()+". Votre référence est <b>"+ref+"</b>. La date du "+new Date($("#date").value).toLocaleDateString("fr-FR",{day:"numeric",month:"long",year:"numeric"})+" sera bloquée dès réception de l’acompte de <b>"+fmt(c.acompte)+"</b> ("+pay+"). Nous vous écrivons sur WhatsApp pour confirmer l’horaire de livraison à "+$("#ville").value+".</p>";
+ ok.scrollIntoView();
+});
+updEst();draw();
+</script>
+</body>
+</html>
